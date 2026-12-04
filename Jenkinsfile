@@ -78,20 +78,26 @@ pipeline {
         
         stage('Exporting environment variables') {
             parallel{
-                stage("Backend env setup"){
+                stage("Backend env setup") {
                     steps {
-                        script{
-                            dir("Automations"){
+                        withCredentials([[
+                            $class: 'AmazonWebServicesCredentialsBinding',
+                            credentialsId: 'aws-credentials'
+                        ]]) {
+                            dir("Automations") {
                                 bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatebackendnew.sh'
                             }
                         }
                     }
                 }
                 
-                stage("Frontend env setup"){
+                stage("Frontend env setup") {
                     steps {
-                        script{
-                            dir("Automations"){
+                        withCredentials([[
+                            $class: 'AmazonWebServicesCredentialsBinding',
+                            credentialsId: 'aws-credentials'
+                        ]]) {
+                            dir("Automations") {
                                 bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatefrontendnew.sh'
                             }
                         }
