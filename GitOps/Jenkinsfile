@@ -34,47 +34,42 @@ pipeline {
         }
         
         
-        stage("Update: Kubernetes manifests"){
-            steps{
-                script{
-                    dir('kubernetes'){
-                        sh """
-                            sed -i -e s/wanderlust-backend-beta.*/wanderlust-backend-beta:${params.BACKEND_DOCKER_TAG}/g backend.yaml
-                        """
-                    }
-                    
-                    dir('kubernetes'){
-                        sh """
-                            sed -i -e s/wanderlust-frontend-beta.*/wanderlust-frontend-beta:${params.FRONTEND_DOCKER_TAG}/g frontend.yaml
-                        """
-                    }
-                    
+        stage("Update: Kubernetes manifests") {
+            steps {
+                dir('kubernetes') {
+                    bat """
+                        "C:\\Program Files\\Git\\bin\\bash.exe" -c "sed -i 's|wanderlust-backend-beta.*|wanderlust-backend-beta:${params.BACKEND_DOCKER_TAG}|g' backend.yaml"
+        
+                        "C:\\Program Files\\Git\\bin\\bash.exe" -c "sed -i 's|wanderlust-frontend-beta.*|wanderlust-frontend-beta:${params.FRONTEND_DOCKER_TAG}|g' frontend.yaml"
+                    """
                 }
             }
         }
         
-        stage("Git: Code update and push to GitHub"){
-            steps{
-                script{
-                    withCredentials([gitUsernamePassword(credentialsId: 'Github-cred', gitToolName: 'Default')]) {
-                        sh '''
-                        echo "Checking repository status: "
-                        git status
-                    
-                        echo "Adding changes to git: "
-                        git add .
-                        
-                        echo "Commiting changes: "
-                        git commit -m "Updated environment variables"
-                        
-                        echo "Pushing changes to github: "
-                        git push https://github.com/sanadivya/Wanderlust-Mega-Project.git main
-                    '''
+        stage("Git: Code update and push to GitHub") {
+            steps {
+                script {
+                    withCredentials([gitUsernamePassword(
+                        credentialsId: 'Github-cred',
+                        gitToolName: 'Default'
+                    )]) {
+                        bat '''
+                            echo Checking repository status:
+                            git status
+        
+                            echo Adding changes:
+                            git add .
+        
+                            echo Committing changes:
+                            git diff --cached --quiet || git commit -m "Updated Kubernetes image tags"
+        
+                            echo Pushing changes to GitHub:
+                            git push https://github.com/sanadivya/Wanderlust-Mega-Project.git main
+                        '''
                     }
                 }
             }
         }
-    }
   post {
         success {
             script {
