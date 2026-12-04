@@ -36,7 +36,14 @@ pipeline {
                 }
             }
         }
-        
+        stage('Verify Docker') {
+            steps {
+                bat '''
+                    where docker
+                    docker version
+                '''
+            }
+        }
         stage("Trivy: Filesystem scan"){
             steps{
                 script{
