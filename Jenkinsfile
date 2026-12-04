@@ -84,6 +84,22 @@ pipeline {
                             $class: 'AmazonWebServicesCredentialsBinding',
                             credentialsId: 'aws-credentials'
                         ]]) {
+                            bat '''
+                                if defined AWS_ACCESS_KEY_ID (
+                                    echo AWS_ACCESS_KEY_ID is available
+                                ) else (
+                                    echo ERROR: AWS_ACCESS_KEY_ID is missing
+                                    exit /b 1
+                                )
+                
+                                if defined AWS_SECRET_ACCESS_KEY (
+                                    echo AWS_SECRET_ACCESS_KEY is available
+                                ) else (
+                                    echo ERROR: AWS_SECRET_ACCESS_KEY is missing
+                                    exit /b 1
+                                )
+                            '''
+                
                             dir("Automations") {
                                 bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatebackendnew.sh'
                             }
