@@ -82,7 +82,7 @@ pipeline {
                     steps {
                         script{
                             dir("Automations"){
-                                sh "bash updatebackendnew.sh"
+                                bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatebackendnew.sh'
                             }
                         }
                     }
@@ -92,7 +92,7 @@ pipeline {
                     steps {
                         script{
                             dir("Automations"){
-                                sh "bash updatefrontendnew.sh"
+                                bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatefrontendnew.sh'
                             }
                         }
                     }
