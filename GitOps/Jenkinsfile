@@ -54,6 +54,10 @@ pipeline {
                         gitToolName: 'Default'
                     )]) {
                         bat '''
+                            echo Configuring Git identity:
+                            git config user.name "sanadivya"
+                            git config user.email "sanadivya10@gmail.com"
+                            
                             echo Checking repository status:
                             git status
         
