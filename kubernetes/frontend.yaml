@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: sanadivya016/wanderlust-frontend-beta:v1.2
+          image: sanadivya016/wanderlust-frontend-beta:v1.3
           ports:
             - containerPort: 5173
 ---
