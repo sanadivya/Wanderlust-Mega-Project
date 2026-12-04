@@ -1,6 +1,8 @@
 #!/bin/bash
 
 export PATH="$PATH:/c/Users/DIVYA/AppData/Local/Programs/Amazon/AWSCLIV2"
+export AWS_DEFAULT_REGION="ap-southeast-2"
+export AWS_REGION="ap-southeast-2"
 # Set the Instance ID and path to the .env file
 INSTANCE_ID="i-030da7d31a1dbbffc"
 
