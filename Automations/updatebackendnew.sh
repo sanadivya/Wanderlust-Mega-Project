@@ -4,7 +4,7 @@ export PATH="$PATH:/c/Users/DIVYA/AppData/Local/Programs/Amazon/AWSCLIV2"
 export AWS_DEFAULT_REGION="ap-southeast-2"
 export AWS_REGION="ap-southeast-2"
 # Set the Instance ID and path to the .env file
-INSTANCE_ID="i-030da7d31a1dbbffc"
+INSTANCE_ID="i-05c96db73d2f97da1"
 
 # Retrieve the public IP address of the specified EC2 instance
 ipv4_address=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
