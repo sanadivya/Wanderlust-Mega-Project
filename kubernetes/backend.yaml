@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: sanadivya016/wanderlust-backend-beta:v1.0
+          image: sanadivya016/wanderlust-backend-beta:v1.1
           ports:
             - containerPort: 8080
 ---
