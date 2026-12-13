@@ -60,8 +60,8 @@ pipeline {
                 )]) {
                     sh '''
                         set +x
-        
-                        python3 -c "import os,json,urllib.request,base64; u=os.environ['GIT_USERNAME']; p=os.environ['GIT_PASSWORD']; a=base64.b64encode((u+':'+p).encode()).decode(); r=urllib.request.Request('https://api.github.com/user',headers={'Authorization':'Basic '+a}); print('Authenticated GitHub account:',json.load(urllib.request.urlopen(r))['login'])"
+                        curl -s -u "$GIT_USERNAME:$GIT_PASSWORD" \
+                            https://api.github.com/user
                     '''
                 }
             }
