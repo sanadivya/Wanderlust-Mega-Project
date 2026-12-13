@@ -52,7 +52,34 @@ pipeline {
                 }
             }
         }
+        stage("Verify GitHub identity") {
+            steps {
+                withCredentials([gitUsernamePassword(
+                    credentialsId: 'Github-cred',
+                    gitToolName: 'Default'
+                )]) {
+                    sh '''
+                        set +x
+                        python3 -c '
+        import os, json, urllib.request
+        from urllib.request import Request
+        from base64 import b64encode
         
+        user = os.environ["GIT_USERNAME"]
+        token = os.environ["GIT_PASSWORD"]
+        auth = b64encode(f"{user}:{token}".encode()).decode()
+        
+        req = Request(
+            "https://api.github.com/user",
+            headers={"Authorization": "Basic " + auth}
+        )
+        with urllib.request.urlopen(req) as response:
+            print("Authenticated GitHub account:", json.load(response)["login"])
+        '
+                    '''
+                }
+            }
+        }
         stage("Git: Code update and push to GitHub"){
             steps{
                 script{
