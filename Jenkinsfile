@@ -97,7 +97,7 @@ pipeline {
                                         pwd
                                         ls -l updatebackendnew.sh
                                         bash -x updatebackendnew.sh
-                                        echo "Frontend update script completed."
+                                        echo "Backend update script completed."
                                     '''
                                 }
                             }
@@ -127,7 +127,11 @@ pipeline {
         
                                         aws sts get-caller-identity
         
-                                        bash updatefrontendnew.sh
+                                       echo "Starting frontend update script..."
+                                        pwd
+                                        ls -l updatefrontendnew.sh
+                                        bash -x updatefrontendnew.sh
+                                        echo "Frontend update script completed."
                                     '''
                                 }
                             }
