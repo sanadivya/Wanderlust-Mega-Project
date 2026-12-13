@@ -1,5 +1,9 @@
 #!/bin/bash
 
+echo "========== BACKEND SCRIPT STARTED =========="
+echo "Current directory: $(pwd)"
+echo "AWS identity:"
+aws sts get-caller-identity
 # Set the Instance ID and path to the .env file
 INSTANCE_ID="i-0b333e54f38ac3384"
 
