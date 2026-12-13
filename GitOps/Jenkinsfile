@@ -80,8 +80,8 @@ pipeline {
                         echo "Commiting changes: "
                         git commit -m "Updated environment variables"
                         
-                        echo "Pushing changes to github: "
-                        git push https://github.com/sanadivya/Wanderlust-Mega-Project.git main
+                        echo "Pushing changes to GitHub:"
+                        GIT_TERMINAL_PROMPT=0 git -c credential.helper= push https://github.com/sanadivya/Wanderlust-Mega-Project.git main
                     '''
                     }
                 }
