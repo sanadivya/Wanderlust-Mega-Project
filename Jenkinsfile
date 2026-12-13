@@ -79,6 +79,22 @@ pipeline {
                         ]]) {
                             script {
                                 dir("Automations") {
+                                    // Check AWS credentials
+                                    sh '''
+                                        if [ -n "$AWS_ACCESS_KEY_ID" ]; then
+                                            echo "AWS_ACCESS_KEY_ID is available"
+                                        else
+                                            echo "ERROR: AWS_ACCESS_KEY_ID is missing"
+                                            exit 1
+                                        fi
+                    
+                                        if [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
+                                            echo "AWS_SECRET_ACCESS_KEY is available"
+                                        else
+                                            echo "ERROR: AWS_SECRET_ACCESS_KEY is missing"
+                                            exit 1
+                                        fi
+                                    '''
                                     sh "bash updatebackendnew.sh"
                                 }
                             }
@@ -94,6 +110,22 @@ pipeline {
                         ]]) {
                             script {
                                 dir("Automations") {
+                                    // Check AWS credentials
+                                    sh '''
+                                        if [ -n "$AWS_ACCESS_KEY_ID" ]; then
+                                            echo "AWS_ACCESS_KEY_ID is available"
+                                        else
+                                            echo "ERROR: AWS_ACCESS_KEY_ID is missing"
+                                            exit 1
+                                        fi
+                    
+                                        if [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
+                                            echo "AWS_SECRET_ACCESS_KEY is available"
+                                        else
+                                            echo "ERROR: AWS_SECRET_ACCESS_KEY is missing"
+                                            exit 1
+                                        fi
+                                    '''
                                     sh "bash updatefrontendnew.sh"
                                 }
                             }
