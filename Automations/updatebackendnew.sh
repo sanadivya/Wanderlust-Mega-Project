@@ -24,3 +24,21 @@ if [[ "$current_url" != "FRONTEND_URL=\"http://${ipv4_address}:5173\"" ]]; then
         echo "ERROR: File not found."
     fi
 fi
+echo "Updated environment file:"
+cat "$file_to_find"
+
+echo "========== FRONTEND UPDATE COMPLETED =========="
+
+# Commit and push the updated file to GitHub
+cd ..
+
+git add backend/.env.docker
+
+if ! git diff --cached --quiet; then
+    git commit -m "Update frontend URL in backend environment"
+    git push origin main
+else
+    echo "No changes to commit."
+fi
+
+echo "========== GITHUB UPDATE COMPLETED =========="
