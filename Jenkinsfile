@@ -93,8 +93,11 @@ pipeline {
                                         fi
         
                                         aws sts get-caller-identity
-        
-                                        bash updatebackendnew.sh
+                                        echo "Starting frontend update script..."
+                                        pwd
+                                        ls -l updatebackendnew.sh
+                                        bash -x updatebackendnew.sh
+                                        echo "Frontend update script completed."
                                     '''
                                 }
                             }
