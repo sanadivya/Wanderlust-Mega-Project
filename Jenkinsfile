@@ -4,6 +4,7 @@ pipeline {
     
     environment{
         SONAR_HOME = tool "Sonar"
+        PATH = "/Users/divya/.local/bin:/usr/local/bin:/opt/homebrew/bin:${env.PATH}"
     }
     
     parameters {
