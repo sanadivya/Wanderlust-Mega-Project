@@ -1,6 +1,6 @@
 @Library('Shared') _
 pipeline {
-    agent any
+    agent {label 'Node'}
     
     environment{
         SONAR_HOME = tool "Sonar"
@@ -32,18 +32,11 @@ pipeline {
         stage('Git: Code Checkout') {
             steps {
                 script{
-                    code_checkout("https://github.com/sanadivya/Wanderlust-Mega-Project.git","main")
+                    code_checkout("https://github.com/LondheShubham153/Wanderlust-Mega-Project.git","main")
                 }
             }
         }
-        stage('Verify Docker') {
-            steps {
-                bat '''
-                    where docker
-                    docker version
-                '''
-            }
-        }
+        
         stage("Trivy: Filesystem scan"){
             steps{
                 script{
@@ -78,43 +71,21 @@ pipeline {
         
         stage('Exporting environment variables') {
             parallel{
-                stage("Backend env setup") {
+                stage("Backend env setup"){
                     steps {
-                        withCredentials([[
-                            $class: 'AmazonWebServicesCredentialsBinding',
-                            credentialsId: 'aws-credentials'
-                        ]]) {
-                            bat '''
-                                if defined AWS_ACCESS_KEY_ID (
-                                    echo AWS_ACCESS_KEY_ID is available
-                                ) else (
-                                    echo ERROR: AWS_ACCESS_KEY_ID is missing
-                                    exit /b 1
-                                )
-                
-                                if defined AWS_SECRET_ACCESS_KEY (
-                                    echo AWS_SECRET_ACCESS_KEY is available
-                                ) else (
-                                    echo ERROR: AWS_SECRET_ACCESS_KEY is missing
-                                    exit /b 1
-                                )
-                            '''
-                
-                            dir("Automations") {
-                                bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatebackendnew.sh'
+                        script{
+                            dir("Automations"){
+                                sh "bash updatebackendnew.sh"
                             }
                         }
                     }
                 }
                 
-                stage("Frontend env setup") {
+                stage("Frontend env setup"){
                     steps {
-                        withCredentials([[
-                            $class: 'AmazonWebServicesCredentialsBinding',
-                            credentialsId: 'aws-credentials'
-                        ]]) {
-                            dir("Automations") {
-                                bat '"C:\\Program Files\\Git\\bin\\bash.exe" updatefrontendnew.sh'
+                        script{
+                            dir("Automations"){
+                                sh "bash updatefrontendnew.sh"
                             }
                         }
                     }
@@ -126,11 +97,11 @@ pipeline {
             steps{
                 script{
                         dir('backend'){
-                            docker_build("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","sanadivya016")
+                            docker_build("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","trainwithshubham")
                         }
                     
                         dir('frontend'){
-                            docker_build("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","sanadivya016")
+                            docker_build("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","trainwithshubham")
                         }
                 }
             }
@@ -139,8 +110,8 @@ pipeline {
         stage("Docker: Push to DockerHub"){
             steps{
                 script{
-                    docker_push("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","sanadivya016") 
-                    docker_push("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","sanadivya016")
+                    docker_push("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","trainwithshubham") 
+                    docker_push("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","trainwithshubham")
                 }
             }
         }
