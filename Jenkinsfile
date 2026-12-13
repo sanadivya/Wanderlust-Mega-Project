@@ -77,9 +77,7 @@ pipeline {
                             $class: 'AmazonWebServicesCredentialsBinding',
                             credentialsId: 'aws-credentials'
                         ]]) {
-                            script {
-                                dir("Automations") {
-                                    // Check AWS credentials
+                               // Check AWS credentials
                                     sh '''
                                         which aws
                                         aws --version
@@ -97,6 +95,8 @@ pipeline {
                                             exit 1
                                         fi
                                     '''
+                            script {
+                                dir("Automations") {
                                     sh "bash updatebackendnew.sh"
                                 }
                             }
