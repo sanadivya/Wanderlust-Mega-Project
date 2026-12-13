@@ -86,7 +86,7 @@ pipeline {
                     }
                 }
                 
-                stage("Backend env setup") {
+                stage("Frontend env setup") {
                     steps {
                         withCredentials([[
                             $class: 'AmazonWebServicesCredentialsBinding',
