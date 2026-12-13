@@ -70,65 +70,61 @@ pipeline {
         }
         
         stage('Exporting environment variables') {
-            parallel{
+            parallel {
                 stage("Backend env setup") {
                     steps {
-                        withCredentials([[
-                            $class: 'AmazonWebServicesCredentialsBinding',
-                            credentialsId: 'aws-credentials'
-                        ]]) {
-                               // Check AWS credentials
+                        withEnv(["PATH+AWS=/Users/divya/.local/bin"]) {
+                            withCredentials([[
+                                $class: 'AmazonWebServicesCredentialsBinding',
+                                credentialsId: 'aws-credentials'
+                            ]]) {
+                                dir("Automations") {
                                     sh '''
+                                        echo "Checking AWS CLI..."
                                         which aws
                                         aws --version
-                                        if [ -n "$AWS_ACCESS_KEY_ID" ]; then
-                                            echo "AWS_ACCESS_KEY_ID is available"
+        
+                                        if [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
+                                            echo "AWS credentials are available"
                                         else
-                                            echo "ERROR: AWS_ACCESS_KEY_ID is missing"
+                                            echo "ERROR: AWS credentials are missing"
                                             exit 1
                                         fi
-                    
-                                        if [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
-                                            echo "AWS_SECRET_ACCESS_KEY is available"
-                                        else
-                                            echo "ERROR: AWS_SECRET_ACCESS_KEY is missing"
-                                            exit 1
-                                        fi
+        
+                                        aws sts get-caller-identity
+        
+                                        bash updatebackendnew.sh
                                     '''
-                            script {
-                                dir("Automations") {
-                                    sh "bash updatebackendnew.sh"
                                 }
                             }
                         }
                     }
                 }
-                
+        
                 stage("Frontend env setup") {
                     steps {
-                        withCredentials([[
-                            $class: 'AmazonWebServicesCredentialsBinding',
-                            credentialsId: 'aws-credentials'
-                        ]]) {
-                            script {
+                        withEnv(["PATH+AWS=/Users/divya/.local/bin"]) {
+                            withCredentials([[
+                                $class: 'AmazonWebServicesCredentialsBinding',
+                                credentialsId: 'aws-credentials'
+                            ]]) {
                                 dir("Automations") {
-                                    // Check AWS credentials
                                     sh '''
-                                        if [ -n "$AWS_ACCESS_KEY_ID" ]; then
-                                            echo "AWS_ACCESS_KEY_ID is available"
+                                        echo "Checking AWS CLI..."
+                                        which aws
+                                        aws --version
+        
+                                        if [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
+                                            echo "AWS credentials are available"
                                         else
-                                            echo "ERROR: AWS_ACCESS_KEY_ID is missing"
+                                            echo "ERROR: AWS credentials are missing"
                                             exit 1
                                         fi
-                    
-                                        if [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
-                                            echo "AWS_SECRET_ACCESS_KEY is available"
-                                        else
-                                            echo "ERROR: AWS_SECRET_ACCESS_KEY is missing"
-                                            exit 1
-                                        fi
+        
+                                        aws sts get-caller-identity
+        
+                                        bash updatefrontendnew.sh
                                     '''
-                                    sh "bash updatefrontendnew.sh"
                                 }
                             }
                         }
@@ -136,6 +132,7 @@ pipeline {
                 }
             }
         }
+
         
         stage("Docker: Build Images"){
             steps{
