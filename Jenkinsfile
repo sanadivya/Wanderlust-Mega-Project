@@ -81,6 +81,8 @@ pipeline {
                                 dir("Automations") {
                                     // Check AWS credentials
                                     sh '''
+                                        which aws
+                                        aws --version
                                         if [ -n "$AWS_ACCESS_KEY_ID" ]; then
                                             echo "AWS_ACCESS_KEY_ID is available"
                                         else
