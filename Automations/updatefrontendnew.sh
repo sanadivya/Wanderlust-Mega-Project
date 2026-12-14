@@ -5,7 +5,7 @@ echo "Current directory: $(pwd)"
 echo "AWS identity:"
 aws sts get-caller-identity
 # Set the Instance ID and path to the .env file
-INSTANCE_ID="i-0b333e54f38ac3384"
+INSTANCE_ID="i-035a7edbdf46b73ae"
 
 # Retrieve the public IP address of the specified EC2 instance
 ipv4_address=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
